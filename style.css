@@ -1,0 +1,88 @@
+body
+{
+    font-family: Arial;
+    margin: 20px;
+    background-color: #f2f2f2;
+}
+
+nav
+{
+    background-color: lightgray;
+    padding: 15px;
+}
+
+nav a
+{
+    margin-right: 20px;
+    text-decoration: none;
+    font-weight: bold;
+    color: black;
+}
+
+#welcomeBanner
+{
+    background-color: rgb(115, 115, 239);
+    color: white;
+    padding: 20px;
+    font-size: 20px;
+}
+
+.highlight
+{
+    background-color: rgb(237, 237, 82);
+    padding: 5px;
+    font-weight: bold;
+}
+
+.gallery
+{
+    width: 200px;
+    height: 120px;
+    border: 3px solid black;
+}
+
+table
+{
+    margin-top: 20px;
+    width: 50%;
+}
+
+form
+{
+    width: 400px;
+    margin: auto;
+    padding: 20px;
+    border: 2px solid black;
+    background-color: white;
+}
+
+input,
+select,
+textarea
+{
+    width: 50%;
+    padding: 8px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+button
+{
+    padding: 10px 20px;
+    background-color: blue;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover
+{
+    background-color: darkblue;
+}
+
+footer
+{
+    margin-top: 30px;
+    background-color: lightgray;
+    padding: 15px;
+}

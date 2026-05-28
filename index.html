@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Community Event Portal</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+
+        function showMessage()
+        {
+            document.getElementById("result").innerHTML =
+            "Registration Successful";
+        }
+
+        function validatePhone()
+        {
+            var phone =
+            document.getElementById("phone").value;
+
+            if(phone.length != 10)
+            {
+                alert("Phone number must contain 10 digits");
+            }
+        }
+
+        function showFee(value)
+        {
+            document.getElementById("fee").innerHTML =
+            "Event Fee : Rs." + value;
+        }
+
+        function confirmSubmit()
+        {
+            alert("Feedback Submitted");
+        }
+
+        function enlargeImage(img)
+        {
+            img.style.width="400px";
+            img.style.height="250px";
+        }
+
+        function countChars()
+        {
+            var text =
+            document.getElementById("feedback").value;
+
+            document.getElementById("count").innerHTML =
+            "Characters : " + text.length;
+        }
+
+        function videoReady()
+        {
+            alert("Video ready to play");
+        }
+
+        window.onbeforeunload = function()
+        {
+            return "Form not submitted";
+        }
+
+        function savePreference()
+        {
+            var eventType =
+            document.getElementById("eventType").value;
+
+            localStorage.setItem("preferredEvent",
+            eventType);
+        }
+
+        function loadPreference()
+        {
+            var saved =
+            localStorage.getItem("preferredEvent");
+
+            if(saved)
+            {
+                document.getElementById("eventType").value =
+                saved;
+            }
+        }
+
+        function clearPreferences()
+        {
+            localStorage.clear();
+            sessionStorage.clear();
+
+            alert("Preferences Cleared");
+        }
+
+        function findLocation()
+        {
+            navigator.geolocation.getCurrentPosition
+            (
+                success,
+                error,
+                {
+                    enableHighAccuracy:true,
+                    timeout:5000
+                }
+            );
+        }
+
+        function success(position)
+        {
+            document.getElementById("location").innerHTML =
+            "Latitude : " +
+            position.coords.latitude +
+            "<br>Longitude : " +
+            position.coords.longitude;
+        }
+
+        function error()
+        {
+            alert("Location access denied or timeout");
+        }
+
+    </script>
+
+</head>
+
+<body onload="loadPreference()">
+
+<nav>
+    <a href="#home">Home</a>
+
+    <a href="#events">Events</a>
+
+    <a href="#contact">Contact</a>
+
+    <a href="help.html" target="_blank"> Help</a>
+</nav>
+
+<div id="welcomeBanner">
+    Welcome to Community Event Portal
+    <span style="color:rgb(6, 111, 0); font-weight:bold;">
+        Special Offer!
+    </span>
+</div>
+
+<p class="highlight">Register today for exciting events</p>
+
+<section id="home">
+    <h2>Home</h2>
+    <p>Welcome to the Local Community Event Portal</p>
+</section>
+
+<section id="events">
+    <h2>Community Event Gallery</h2>
+    <table border="1">
+        <tr>
+            <td>
+                <img src="../Music_event.jpg" class="gallery" alt="Music Event" title="Music Event">
+                <p style="text-align: center;">Music Festival</p>
+            </td>
+            
+            <td>
+                <img src="../Food_event.jpg" class="gallery" alt="Food Event" title="Food Event">
+                <p style="text-align: center;">Food Carnival</p>
+            </td>
+
+            <td>
+                <img src="../Sports_event.jpg" class="gallery" alt="Sports Event" title="Sports Event">
+                <p style="text-align: center;">Sports Meet</p>
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                <img src="../Dance_event.png" class="gallery" alt="Dance Event" title="Dance Event">
+                <p style="text-align: center;">Dance Program</p>
+            </td>
+
+            <td>
+                <img src="../Art_event.jpg" class="gallery" alt="Art Event" title="Art Event">
+                <p style="text-align: center;">Art Exhibition</p>
+            </td>
+
+            <td>
+                <img src="../BookFair_event.webp" class="gallery" alt="Book Fair" title="Book Fair"> 
+                <p style="text-align: center;">Book Fair</p>
+            </td> 
+        </tr>
+    </table>
+</section>
+
+<h2>Event Registration Form</h2>
+
+<table>
+    <form onsubmit="showMessage()">
+
+    <input type="text" placeholder="Enter Name" required autofocus>
+
+    <input type="email" placeholder="Enter Email" required>
+
+    <input type="date" required>
+
+    <select id="eventType"
+            onchange="showFee(this.value);
+            savePreference()">
+        <option value="">Select Event</option>
+        <option value="100">Music Event</option>
+        <option value="200">Sports Event</option>
+        <option value="150">Food Festival</option>
+    </select>
+
+    <p id="fee"></p>
+
+    <textarea placeholder="Message"></textarea>
+
+    <button type="submit">Register</button>
+
+    <output id="result"></output>
+</form>
+</table>
+
+<h2>Event Feedback</h2>
+
+Phone Number:
+
+<input type="text" id="phone" onblur="validatePhone()">
+
+<textarea id="feedback" onkeyup="countChars()" placeholder="Enter Feedback"></textarea>
+
+<p id="count"></p>
+
+<button onclick="confirmSubmit()">Submit Feedback</button>
+
+<br><br>
+
+<h2>Promo Video</h2>
+
+<video width="400" controls oncanplay="videoReady()">
+    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+</video>
+
+<h2>Find Nearby Events</h2>
+
+<button onclick="findLocation()">Find Nearby Events</button>
+
+<p id="location"></p>
+
+<br>
+
+<button onclick="clearPreferences()">
+    Clear Preferences
+</button>
+
+<footer id="contact">
+    <h2>Contact</h2>
+    <p>Email : community@portal.com</p>
+</footer>
+
+</body>
+
+</html>
